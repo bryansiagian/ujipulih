@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-18T01:47:12.711Z",
+  "scenario": "Checkout saat SSO utama mati",
+  "minSurvivingPaths": 1,
+  "verdict": "regression",
+  "summary": "Kandidat kehilangan jalur cadangan. Kedua jalur terhenti saat SSO utama mati.",
+  "baseline": {
+    "backupAuth": "local",
+    "healthy": [
+      {
+        "path": "primary",
+        "status": "restored",
+        "detail": "Checkout menerima pesanan uji dari sesi baru.",
+        "durationMs": 1967
+      },
+      {
+        "path": "backup",
+        "status": "restored",
+        "detail": "Checkout menerima pesanan uji dari sesi baru.",
+        "durationMs": 378
+      }
+    ],
+    "outage": [
+      {
+        "path": "primary",
+        "status": "blocked",
+        "detail": "Login tidak tersedia karena jalur ini membutuhkan SSO utama.",
+        "durationMs": 204
+      },
+      {
+        "path": "backup",
+        "status": "restored",
+        "detail": "Checkout menerima pesanan uji dari sesi baru.",
+        "durationMs": 434
+      }
+    ]
+  },
+  "candidate": {
+    "backupAuth": "sso",
+    "healthy": [
+      {
+        "path": "primary",
+        "status": "restored",
+        "detail": "Checkout menerima pesanan uji dari sesi baru.",
+        "durationMs": 634
+      },
+      {
+        "path": "backup",
+        "status": "restored",
+        "detail": "Checkout menerima pesanan uji dari sesi baru.",
+        "durationMs": 1059
+      }
+    ],
+    "outage": [
+      {
+        "path": "primary",
+        "status": "blocked",
+        "detail": "Login tidak tersedia karena jalur ini membutuhkan SSO utama.",
+        "durationMs": 104
+      },
+      {
+        "path": "backup",
+        "status": "blocked",
+        "detail": "Login tidak tersedia karena jalur ini membutuhkan SSO utama.",
+        "durationMs": 112
+      }
+    ]
+  }
+}
