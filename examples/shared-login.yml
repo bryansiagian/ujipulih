@@ -1,0 +1,2 @@
+# Contoh konfigurasi yang membuat kedua jalur bergantung pada SSO yang sama.
+backupAuth: sso

@@ -1,0 +1,2 @@
+# Jalur cadangan menggunakan autentikasi milik lab yang terpisah dari SSO.
+backupAuth: local
