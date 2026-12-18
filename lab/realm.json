@@ -1,0 +1,28 @@
+{
+  "realm": "ujipulih",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "clients": [
+    {
+      "clientId": "ujipulih-lab",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://127.0.0.1:3080/oidc/callback"],
+      "attributes": { "pkce.code.challenge.method": "S256" }
+    }
+  ],
+  "users": [
+    {
+      "username": "operator",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "operator@example.test",
+      "firstName": "Operator",
+      "lastName": "Lab",
+      "credentials": [{ "type": "password", "value": "operator-lab-only", "temporary": false }]
+    }
+  ]
+}

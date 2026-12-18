@@ -1,0 +1,8 @@
+services:
+  sso:
+    image: quay.io/keycloak/keycloak:26.8.3
+    command: ["start-dev", "--import-realm", "--db=dev-mem"]
+    ports:
+      - "127.0.0.1:3081:8080"
+    volumes:
+      - ./lab/realm.json:/opt/keycloak/data/import/realm.json:ro
