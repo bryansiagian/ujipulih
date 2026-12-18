@@ -1,0 +1,40 @@
+name: Recovery check
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  recovery-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - name: Compare recovery access
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          git show "${BASE_SHA}:lab/access.yml" > artifacts/baseline-access.yml
+          npm run verify -- --baseline artifacts/baseline-access.yml --candidate lab/access.yml
+      - name: Upload recovery report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: ujipulih-recovery-report
+          path: artifacts/ujipulih-report.json
+          if-no-files-found: ignore
